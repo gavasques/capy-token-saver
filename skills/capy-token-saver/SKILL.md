@@ -63,11 +63,11 @@ From [Split work across agents](https://docs.capy.ai/async-work#splitting-work-s
 
 ## Rule 5: Set execution models and reasoning explicitly
 
+- **Execution crew and subagents** run on the **cheapest model that can do the job**. Use the **strong model only for planning and review** (write both defaults in Captain Drive `CREW.md` and repeat when opening a thread).
 - **New Captain** crew threads use [that Captain's model unless you pick another](https://docs.capy.ai/captains#create-a-captain).
-- **Subagents** [inherit the parent thread's model by default](https://docs.capy.ai/subagents#models-per-subagent); ask for a cheaper model for mechanical work.
-- Write the default **execution model** in Captain Drive `CREW.md`, and repeat it when you open a crew thread ("run this on …").
+- **Subagents** [inherit the parent thread's model by default](https://docs.capy.ai/subagents#models-per-subagent); state a cheaper execution model in the brief for mechanical work.
 - **Fast mode** uses the provider's priority tier at [higher per-token rates](https://docs.capy.ai/models-and-pricing#fast-mode). Do not leave Fast on by default for crew execution.
-- Models support [reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort) from low through `max`. **Do not default crew or Captain work to max, xhigh, or ultra/high reasoning.** Reserve higher effort for explicit human requests.
+- Models support [reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort) through `max`. Do **not** default execution work to **max, xhigh, or ultra** reasoning. **High** reasoning is appropriate for planning and review when the human wants it.
 - **Only the human owner** should change a Captain's model or bump reasoning. Agents must not self-upgrade to a pricier model or effort mid-initiative.
 - A [model change takes effect when the agent reads the next message](https://docs.capy.ai/faq#when-does-a-model-change-take-effect). **Policy:** apply model or machine changes only when **starting the next job**, not mid-job; mid-job switches duplicate context and waste tokens (recommendation).
 
@@ -137,7 +137,7 @@ Run these steps when a human asks to reduce token burn:
 4. **Trim Drive files:** shorten `AGENTS.md` and `CREW.md`; move long playbooks into `skills/`. Confirm repo root `AGENTS.md` is lean ([lean root](https://docs.capy.ai/instructions#a-lean-root-agentsmd)).
 5. **Trim org rules:** shorten organization Drive `AGENTS.md`; move templates and naming docs into skills; remove duplicates across org, project, Captain, and repo files.
 6. **Dedupe rules:** ensure each policy lives in exactly one always-on file; replace copies elsewhere with one-line pointers.
-7. **Set execution model:** update `CREW.md` with the cheap execution model and default (non-max) reasoning; verify the next opened crew threads use it. For subagents inside crew threads, state the cheap model in the brief.
+7. **Set execution model:** update `CREW.md` with the cheapest capable execution model and the strong model for plan/review only; default execution reasoning below max/xhigh/ultra; verify new crew threads use it. State the cheap model in subagent briefs.
 8. **Model policy:** confirm only the owner changes Captain model; add "no self-upgrade" and "changes only on next job" to Captain `AGENTS.md` if missing.
 9. **Set Compact at:** with org admin access, open [Settings → Models](https://capy.ai/settings/models), set **Compact at** on the Captain's model (and other expensive defaults) so history compacts earlier.
 10. **Add anti-spam rules:** no automatic Captain-to-Captain messages; digest-only unless asked.

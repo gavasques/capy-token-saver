@@ -36,13 +36,13 @@ Org-wide defaults can also live in Drive **Organization** scope; project repos s
 1. **Captain = orchestrator.** It opens [crew threads](https://docs.capy.ai/captains) with a brief; workers live in crew threads and [subagents](https://docs.capy.ai/subagents). Side chats and `/fork` copy the whole conversation; crew threads start with only the brief ([split work](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains)).
 2. **One Captain per project or macro task**, not one per phase. Extra Captains replay context and burn subscription limits.
 3. **Short `AGENTS.md` / `CREW.md`; long stuff in skills.** Skills expose only name + description until used ([skills](https://docs.capy.ai/skills)).
-4. **Cheap models for execution.** Crew defaults to the Captain's model; subagents default to the thread model unless you set otherwise ([Captains](https://docs.capy.ai/captains#create-a-captain), [subagent models](https://docs.capy.ai/subagents#models-per-subagent)). Avoid default **Fast mode** ([pricing](https://docs.capy.ai/models-and-pricing#fast-mode)).
+4. **Cheapest model for execution.** Crew threads and subagents run on the cheapest model that can do the job; strong model only for planning and review ([Captains](https://docs.capy.ai/captains#create-a-captain), [subagent models](https://docs.capy.ai/subagents#models-per-subagent)). Set this in `CREW.md` or when opening a thread. Avoid default **Fast mode** ([pricing](https://docs.capy.ai/models-and-pricing#fast-mode)).
 5. **State in Captain Drive:** `AGENTS.md`, `CREW.md`, `NOTES.md`, `DIGEST.md`, `skills/` ([Captain Drive](https://docs.capy.ai/captains#captain-drive)).
 6. **Long-lived Captain on your machine** when you can ([desktop](https://docs.capy.ai/desktop)); cloud Captains bill [machine time](https://docs.capy.ai/models-and-pricing#machine-pricing) while awake.
 7. **No auto messages between Captains**; read digests ([Captains](https://docs.capy.ai/captains)).
 8. **Tune Compact at** per model in [Settings → Models](https://capy.ai/settings/models). Staying near ~200K tokens of history is a practical recommendation, not a built-in cap ([organization settings](https://docs.capy.ai/models-and-pricing#organization-settings)).
 9. **Watch** [Settings → Org → Usage](https://capy.ai/settings/org/usage) and per-thread cost in the title bar ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
-10. **Default reasoning stays low** ([reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort)); only the human owner changes a Captain's model. Agents do not self-upgrade models or reasoning.
+10. **Reasoning on execution:** default effort only; do not default to max, xhigh, or ultra ([reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort)). High is fine for planning and review. Only the human owner changes a Captain's model; agents do not self-upgrade.
 11. **Model or machine changes on the next job only**, not mid-job (recommendation; model changes apply on the [next message](https://docs.capy.ai/faq#when-does-a-model-change-take-effect)).
 12. **One home per rule** across org, project, Captain, repo, and skills; trim org `AGENTS.md` into skills ([global instructions](https://docs.capy.ai/instructions#global-instructions)).
 13. **Knowledge folders:** index first, open only what the task needs.
@@ -62,7 +62,8 @@ Full steps, audit checklist, and sources are in `skills/capy-token-saver/SKILL.m
 - [ ] Usage page reviewed after a week
 - [ ] Org `AGENTS.md` trimmed; templates moved to skills
 - [ ] No duplicate rules across org / Captain / CREW
-- [ ] Default reasoning not max/high; owner-only model changes
+- [ ] Execution on cheapest model; strong model only for plan/review
+- [ ] Default reasoning not max/xhigh/ultra on execution; owner-only model changes
 - [ ] Knowledge/wiki uses an index, not bulk load
 - [ ] (Large repo) OpenWiki in `openwiki/` with crew search-before-grep rule
 

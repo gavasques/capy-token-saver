@@ -36,13 +36,13 @@ Padrões da org podem ficar no Drive em escopo **Organization**; convenções de
 1. **Captain = orquestrador.** Abre [crew threads](https://docs.capy.ai/captains) com um brief; o trabalho roda nas threads e em [subagentes](https://docs.capy.ai/subagents). Side chat e `/fork` copiam a conversa inteira; crew thread começa só com o brief ([split work](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains)).
 2. **Um Captain por projeto ou tarefa macro**, não um por fase. Captains extras repetem contexto e estouram limite de assinatura.
 3. **`AGENTS.md` e `CREW.md` curtos; procedimentos em skills.** Skills carregam só nome e descrição até o uso ([skills](https://docs.capy.ai/skills)).
-4. **Modelo barato na execução.** Crew herda o modelo do Captain; subagente herda o da thread se você não disser o contrário ([Captains](https://docs.capy.ai/captains#create-a-captain), [subagent models](https://docs.capy.ai/subagents#models-per-subagent)). Evite **Fast mode** como padrão ([pricing](https://docs.capy.ai/models-and-pricing#fast-mode)).
+4. **Modelo mais barato na execução.** Crew e subagentes rodam no modelo mais barato que der conta do trabalho; modelo forte só para planejar e revisar ([Captains](https://docs.capy.ai/captains#create-a-captain), [subagent models](https://docs.capy.ai/subagents#models-per-subagent)). Defina no `CREW.md` ou ao abrir a thread. Evite **Fast mode** como padrão ([pricing](https://docs.capy.ai/models-and-pricing#fast-mode)).
 5. **Estado no Drive do Captain:** `AGENTS.md`, `CREW.md`, `NOTES.md`, `DIGEST.md`, `skills/` ([Captain Drive](https://docs.capy.ai/captains#captain-drive)).
 6. **Captain de longa duração na sua máquina** quando der ([desktop](https://docs.capy.ai/desktop)); Captain na nuvem cobra [machine time](https://docs.capy.ai/models-and-pricing#machine-pricing) enquanto acordado.
 7. **Sem mensagens automáticas entre Captains**; leia digests ([Captains](https://docs.capy.ai/captains)).
 8. **Ajuste Compact at** por modelo em [Settings → Models](https://capy.ai/settings/models). Mirar em ~200K tokens de histórico é recomendação prática, não um teto fixo do produto ([organization settings](https://docs.capy.ai/models-and-pricing#organization-settings)).
 9. **Monitore** [Settings → Org → Usage](https://capy.ai/settings/org/usage) e o custo na barra do título de cada thread ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
-10. **Reasoning padrão baixo** ([reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort)); só o dono humano muda o modelo do Captain. Agentes não fazem self-upgrade de modelo ou reasoning.
+10. **Reasoning na execução:** esforço padrão; não use max, xhigh ou ultra como padrão ([reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort)). High vale para planejar e revisar. Só o dono humano muda o modelo do Captain; agentes não fazem self-upgrade.
 11. **Troca de modelo ou máquina só no próximo job**, não no meio do job (recomendação; mudança de modelo vale na [próxima mensagem](https://docs.capy.ai/faq#when-does-a-model-change-take-effect)).
 12. **Cada regra em um só lugar** entre org, projeto, Captain, repo e skills; enxugue o `AGENTS.md` da org para skills ([global instructions](https://docs.capy.ai/instructions#global-instructions)).
 13. **Pastas de conhecimento:** leia o índice primeiro; abra só o que a tarefa precisa.
@@ -62,7 +62,8 @@ Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md
 - [ ] Usage revisada depois de uma semana
 - [ ] `AGENTS.md` da org enxuto; templates em skills
 - [ ] Sem regras duplicadas entre org / Captain / CREW
-- [ ] Reasoning padrão sem max/high; modelo só com o dono
+- [ ] Execução no modelo mais barato; forte só em plan/review
+- [ ] Reasoning de execução sem max/xhigh/ultra; modelo só com o dono
 - [ ] Wiki/conhecimento com índice, sem carga em massa
 - [ ] (Repo grande) OpenWiki em `openwiki/` com regra de buscar na wiki antes de grep
 
