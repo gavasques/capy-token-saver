@@ -105,6 +105,20 @@ Tell the Captain to update these files when rules change instead of relying on o
 - Org: [Settings → Org → Usage](https://capy.ai/settings/org/usage) shows spend by member, model, and thread ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
 - Each thread shows cost in the **title bar** ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
 
+## Optional: big repos with [OpenWiki](https://github.com/langchain-ai/openwiki)
+
+Use when the codebase is too large for ad-hoc search in every crew thread.
+
+[OpenWiki](https://github.com/langchain-ai/openwiki) is a CLI that **writes and maintains agent documentation** for a repository as a **linked Markdown wiki** under `openwiki/`, with optional **workspace search** across linked repos (`openwiki link`).
+
+**Why it fits token saving:** OpenWiki documents `openwiki_search` and `openwiki_read` as **local, read-only, model-free** retrieval: search returns compact ranked hits; read pulls **only the sections you pick**. It is **optional context**, not something to run at the start of every task ([Search your wiki](https://github.com/langchain-ai/openwiki#search-your-wiki)).
+
+**Capy note:** OpenWiki's packaged `integrations install` targets other coding agents ([table](https://github.com/langchain-ai/openwiki#coding-agent-integrations)); there is no Capy row. Practical pattern for Capy crews:
+
+1. **Generate once** in the repo (see README quick start): Node **22.22.0+**, `npm install -g openwiki`, then either `openwiki --init` in the repo or, on a machine with a supported integration, ask: `Initialize this repository's OpenWiki from the current source and tests.`
+2. **Commit** `openwiki/`; refresh after code changes with `openwiki --update` or the README's update prompt ([Keep your wiki current](https://github.com/langchain-ai/openwiki#keep-your-wiki-current)).
+3. **Point crew threads** at the wiki in `CREW.md`: use `openwiki/quickstart.md` as the index, prefer search/read tools when available, otherwise open **only** the relevant `openwiki/*.md` sections instead of repo-wide grep.
+
 ## Install this skill
 
 **Drive (recommended for Captains):** copy this folder to `skills/capy-token-saver/SKILL.md` in the Captain's Drive (or org/project Drive scope). Drive skills live at `skills/<folder>/SKILL.md` ([Drive skills](https://docs.capy.ai/skills#drive-skills)).
@@ -129,7 +143,8 @@ Run these steps when a human asks to reduce token burn:
 10. **Add anti-spam rules:** no automatic Captain-to-Captain messages; digest-only unless asked.
 11. **Knowledge folders:** add or fix an index; remove habits that load entire folders.
 12. **Machine check:** if the Captain is long-lived on cloud, recommend moving it to a paired device; confirm cloud crew machines are not held awake unnecessarily.
-13. **Report:** summarize changes, link [Usage](https://capy.ai/settings/org/usage), and suggest watching per-thread cost in the title bar for a week.
+13. **Big repo (optional):** if crews still scan huge trees, consider [OpenWiki](https://github.com/langchain-ai/openwiki): init wiki, commit `openwiki/`, add crew rule to search/read wiki pages first.
+14. **Report:** summarize changes, link [Usage](https://capy.ai/settings/org/usage), and suggest watching per-thread cost in the title bar for a week.
 
 ## Sources
 

@@ -64,6 +64,7 @@ Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md
 - [ ] Sem regras duplicadas entre org / Captain / CREW
 - [ ] Reasoning padrão sem max/high; modelo só com o dono
 - [ ] Wiki/conhecimento com índice, sem carga em massa
+- [ ] (Repo grande) OpenWiki em `openwiki/` com regra de buscar na wiki antes de grep
 
 ## Fontes
 
@@ -79,6 +80,23 @@ Conferido em [docs.capy.ai](https://docs.capy.ai/) ([llms-full.txt](https://docs
 - [Desktop](https://docs.capy.ai/desktop)
 
 Recomendações (não limites do produto): ~200K de contexto no Captain, um Captain por macro tarefa, Captain local para trabalho contínuo.
+
+## Projetos grandes: OpenWiki (opcional)
+
+Em repositórios grandes, o [OpenWiki](https://github.com/langchain-ai/openwiki) gera uma **wiki em Markdown linkada em `openwiki/`** a partir do código (e pode agrupar vários repos com `openwiki link`). As ferramentas `openwiki_search` e `openwiki_read` devolvem **trechos ranqueados e seções escolhidas**; são **locais, só leitura e sem chamada de modelo** ([Search your wiki](https://github.com/langchain-ai/openwiki#search-your-wiki)). O próprio OpenWiki diz para usar isso em perguntas concretas, não em todo job.
+
+O Capy **não** aparece na [tabela de integrações](https://github.com/langchain-ai/openwiki#coding-agent-integrations); use como infra no repo + regra de crew para preferir a wiki a varreduras amplas.
+
+**Instalar e gerar (quick start do README do OpenWiki):**
+
+1. Node.js **22.22.0+**, depois `npm install -g openwiki`
+2. Criar a wiki no repo (um caminho):
+   - **CLI:** no repo, `openwiki --init` (primeira execução pede provedor de modelo; grava em `openwiki/`)
+   - **Agente com integração OpenWiki** (Cursor, Claude Code, Codex, etc. naquela máquina): reinicie o agente e peça: `Initialize this repository's OpenWiki from the current source and tests.`
+3. Faça commit de `openwiki/` (atualize com `openwiki --update` ou o prompt de update do README quando o código mudar)
+4. No **CREW.md** ou no brief: buscar/ler a wiki antes de `grep` ou leitura em massa da árvore
+
+Vários repos: [Create wiki workspaces](https://github.com/langchain-ai/openwiki#create-wiki-workspaces).
 
 ## Licença
 

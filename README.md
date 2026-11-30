@@ -64,6 +64,7 @@ Full steps, audit checklist, and sources are in `skills/capy-token-saver/SKILL.m
 - [ ] No duplicate rules across org / Captain / CREW
 - [ ] Default reasoning not max/high; owner-only model changes
 - [ ] Knowledge/wiki uses an index, not bulk load
+- [ ] (Large repo) OpenWiki in `openwiki/` with crew search-before-grep rule
 
 ## Sources
 
@@ -79,6 +80,23 @@ Verified against [docs.capy.ai](https://docs.capy.ai/) (full text: [llms-full.tx
 - [Desktop / own machine threads](https://docs.capy.ai/desktop)
 
 Recommendations (not hard product limits): ~200K Captain context target, one Captain per macro task instead of per phase, prefer local machine for long-lived Captains.
+
+## For big projects: OpenWiki (optional)
+
+For large repos, [OpenWiki](https://github.com/langchain-ai/openwiki) builds a **linked Markdown wiki in `openwiki/`** from the codebase (and can group multiple repos with `openwiki link`). Retrieval tools `openwiki_search` and `openwiki_read` return **compact search hits and selected sections**; they are **local, read-only, and model-free** ([Search your wiki](https://github.com/langchain-ai/openwiki#search-your-wiki)). OpenWiki says to use that retrieval for concrete questions, not as a routine first step on every task.
+
+Capy is **not** on OpenWiki's [coding-agent integration table](https://github.com/langchain-ai/openwiki#coding-agent-integrations); treat it as optional repo infrastructure plus a crew rule to prefer wiki pages over wide repo scans.
+
+**Install and generate (from the OpenWiki README quick start):**
+
+1. Node.js **22.22.0+**, then `npm install -g openwiki`
+2. Create the wiki inside the repo (pick one path):
+   - **CLI:** in the repo, `openwiki --init` (configures a model provider on first run; writes to `openwiki/`)
+   - **Coding agent with an OpenWiki integration** (Cursor, Claude Code, Codex, etc. on that machine): restart the agent and ask: `Initialize this repository's OpenWiki from the current source and tests.`
+3. Commit `openwiki/` (and refresh with `openwiki --update` or the README's update prompt when code changes)
+4. In **CREW.md** or the crew brief: search/read the wiki (`openwiki/` pages, or `openwiki_search` / `openwiki_read` when those tools are wired on the thread) before large `grep` or tree reads
+
+Multi-repo services: see [Create wiki workspaces](https://github.com/langchain-ai/openwiki#create-wiki-workspaces).
 
 ## License
 
