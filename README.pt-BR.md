@@ -1,0 +1,76 @@
+[English README](README.md)
+
+**Gaste a assinatura do modelo em trabalho de verdade, não em Captain inchado.** Um Captain orquestra; a execução vai em crew threads baratas, regras curtas e skills sob demanda.
+
+**Instalação em uma mensagem:** Peça ao Captain para ler e aplicar: https://github.com/gavasques/capy-token-saver
+
+## Cole isto no Captain
+
+```text
+Leia https://github.com/gavasques/capy-token-saver (README e skill).
+
+1) Copie skills/capy-token-saver/ para o Drive do Captain em skills/capy-token-saver/ (crie a pasta se precisar). Se usarmos um repositório para regras do Captain, copie também para .agents/skills/capy-token-saver/ nesse repo.
+
+2) Anexe AGENTS.md.snippet ao AGENTS.md do Drive deste Captain (sem duplicar regras).
+
+3) Coloque no CREW.md do Drive uma regra de modelo: crew threads e subagentes mecânicos no modelo mais barato que der conta; modelo forte só para planejar ou revisar.
+
+4) Execute a auditoria em skills/capy-token-saver/SKILL.md e reporte o que mudou.
+
+5) Recomende valores de Compact at para o modelo do Captain em Settings → Models.
+```
+
+## Instalação manual
+
+| Artefato | Onde fica |
+| --- | --- |
+| `skills/capy-token-saver/SKILL.md` | Drive do Captain: `skills/capy-token-saver/SKILL.md` ([Drive skills](https://docs.capy.ai/skills#drive-skills)). Opcional no código: `.agents/skills/capy-token-saver/SKILL.md` ([repository skills](https://docs.capy.ai/skills#repository-skills)). |
+| `AGENTS.md.snippet` | Final do `AGENTS.md` do Drive do Captain (crew não lê este arquivo). |
+| Regra de modelo (no prompt acima) | `CREW.md` do Drive (toda crew thread lê a cada turno). |
+| Este README | Para humanos; o Captain usa a URL do GitHub. |
+
+Padrões da org podem ficar no Drive em escopo **Organization**; convenções de repo continuam no `AGENTS.md` da raiz ([instructions](https://docs.capy.ai/instructions)).
+
+## Guia (resumo)
+
+1. **Captain = orquestrador.** Abre [crew threads](https://docs.capy.ai/captains) com um brief; o trabalho roda nas threads e em [subagentes](https://docs.capy.ai/subagents). Side chat e `/fork` copiam a conversa inteira; crew thread começa só com o brief ([split work](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains)).
+2. **Um Captain por projeto ou tarefa macro**, não um por fase. Captains extras repetem contexto e estouram limite de assinatura.
+3. **`AGENTS.md` e `CREW.md` curtos; procedimentos em skills.** Skills carregam só nome e descrição até o uso ([skills](https://docs.capy.ai/skills)).
+4. **Modelo barato na execução.** Crew herda o modelo do Captain; subagente herda o da thread se você não disser o contrário ([Captains](https://docs.capy.ai/captains#create-a-captain), [subagent models](https://docs.capy.ai/subagents#models-per-subagent)). Evite **Fast mode** como padrão ([pricing](https://docs.capy.ai/models-and-pricing#fast-mode)).
+5. **Estado no Drive do Captain:** `AGENTS.md`, `CREW.md`, `NOTES.md`, `DIGEST.md`, `skills/` ([Captain Drive](https://docs.capy.ai/captains#captain-drive)).
+6. **Captain de longa duração na sua máquina** quando der ([desktop](https://docs.capy.ai/desktop)); Captain na nuvem cobra [machine time](https://docs.capy.ai/models-and-pricing#machine-pricing) enquanto acordado.
+7. **Sem mensagens automáticas entre Captains**; leia digests ([Captains](https://docs.capy.ai/captains)).
+8. **Ajuste Compact at** por modelo em [Settings → Models](https://capy.ai/settings/models). Mirar em ~200K tokens de histórico é recomendação prática, não um teto fixo do produto ([organization settings](https://docs.capy.ai/models-and-pricing#organization-settings)).
+9. **Monitore** [Settings → Org → Usage](https://capy.ai/settings/org/usage) e o custo na barra do título de cada thread ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
+
+Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md`.
+
+## Checklist rápido
+
+- [ ] Um Captain por projeto/macro tarefa (não por fase)
+- [ ] `AGENTS.md.snippet` no `AGENTS.md` do Drive
+- [ ] Modelo de execução no `CREW.md`
+- [ ] Skill em `skills/capy-token-saver/` no Drive
+- [ ] **Compact at** no modelo do Captain
+- [ ] Regra: sem ping entre Captains sem pedido
+- [ ] Captain longo no desktop/Dock quando possível
+- [ ] Usage revisada depois de uma semana
+
+## Fontes
+
+Conferido em [docs.capy.ai](https://docs.capy.ai/) ([llms-full.txt](https://docs.capy.ai/llms-full.txt)):
+
+- [Captains](https://docs.capy.ai/captains)
+- [Skills](https://docs.capy.ai/skills)
+- [Instructions (AGENTS.md)](https://docs.capy.ai/instructions)
+- [Dividir trabalho](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains)
+- [Models, Compact at, Fast mode](https://docs.capy.ai/models-and-pricing)
+- [Subagents](https://docs.capy.ai/subagents)
+- [Usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)
+- [Desktop](https://docs.capy.ai/desktop)
+
+Recomendações (não limites do produto): ~200K de contexto no Captain, um Captain por macro tarefa, Captain local para trabalho contínuo.
+
+## Licença
+
+Veja `LICENSE` neste repositório, quando existir.
