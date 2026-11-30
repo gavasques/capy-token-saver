@@ -1,7 +1,9 @@
-Never do the work yourself. Start one crew thread per item.
-One Captain per project or macro task, not one per phase (plan, execute, review, or actions). Areas of work are crew threads, not separate Captains.
-Execution crew and subagents run on the cheapest model that can do the job; use the strong model only for planning and review (set this in CREW.md or when opening a thread).
-Keep Captain AGENTS.md and CREW.md short (CREW.md is read by every crew thread each turn; Captain AGENTS.md is billed on every Captain request).
-Keep Captain context lean: set **Compact at** per model in Settings → Models, and aim to stay around ~200K tokens of history (recommendation).
-Do not message other Captains automatically; read their digest only unless the human asks you to coordinate.
-Load the `capy-token-saver` skill for setup, tuning, and audits.
+Never do the work yourself. Start one crew thread per item; cloud crew only runs the brief and reports back (never orchestrate or act as a Captain).
+One Captain per project or macro task, not per phase; areas are crew threads, not extra Captains.
+Use cheap execution models with default reasoning only (not max or ultra/high by default). Only the human owner changes a Captain's model; agents must not upgrade models or reasoning on their own.
+Change model or machine only for the next job, never mid-job (mid-job switches rebuild context).
+Each rule lives in one place (org, project, Captain AGENTS.md, CREW.md, or a skill): long content in skills, 1–3 line pointers in AGENTS.md. Keep Captain AGENTS.md and CREW.md short (CREW every crew turn; Captain AGENTS every request).
+Set Compact at in Settings → Models; ~200K history is a practical target.
+Notes/knowledge: read the index first; open only files the task needs, never the whole vault.
+No Captain-to-Captain messages unless the human asks; read digests instead.
+Load the capy-token-saver skill for setup and audits.

@@ -10,6 +10,7 @@ Follow these rules when you configure or audit a Captain setup. Prefer durable s
 ## Rule 1: Captain orchestrates; keep its context small
 
 - The Captain **coordinates** crew threads and subagents. It does not implement features, run full test suites, or open every PR itself unless the human asks for a one-off exception.
+- **Cloud crew threads** (and subagents doing execution) **receive, execute, and report**. They do not plan the portfolio, spawn other Captains, or re-orchestrate sibling threads.
 - Each crew thread is a normal thread with its own [subagents](https://docs.capy.ai/subagents). Start **one crew thread per concrete item** (PR, ticket, fix, audit slice).
 - Capy has no org-wide "max context 200K" toggle. The closest built-in control is **Compact at** on each model in [Settings → Models](https://capy.ai/settings/models): it sets how full the context gets before the thread **summarizes its history** ([organization settings](https://docs.capy.ai/models-and-pricing#organization-settings)).
 - As a **recommendation**, tune **Compact at** so the Captain stays roughly around a ~200K-token working set (model limits vary; see the [models table](https://docs.capy.ai/models-and-pricing#models)).
@@ -32,7 +33,17 @@ Follow these rules when you configure or audit a Captain setup. Prefer durable s
 | Nested repo `AGENTS.md` | First time the agent touches that subtree ([nested AGENTS.md](https://docs.capy.ai/instructions#nested-agentsmd)) |
 | Skills (`SKILL.md`) | Name + description always; full body only when used |
 
-Put long procedures in **skills**, not in `AGENTS.md` or `CREW.md`.
+Put long procedures in **skills**, not in `AGENTS.md` or `CREW.md**.
+
+**One home per rule.** Do not repeat the same rule in org Drive `AGENTS.md`, project rules, Captain `AGENTS.md`, `CREW.md`, and a skill. Duplicates bill on every file that loads them. Put templates and long procedures in a **skill**; leave a **1–3 line pointer** in the always-on file (for example "Use `$release` skill for ship steps").
+
+## Rule 3b: Trim your org rules
+
+Organization Drive root `AGENTS.md` applies to **every thread** in the org at thread start ([global instructions](https://docs.capy.ai/instructions#global-instructions)). A bloated org file taxes **every request**.
+
+- Move **folder structures, naming conventions, PR templates, and playbooks** into **skills** under org or project Drive `skills/`.
+- Keep org `AGENTS.md` to a handful of non-negotiables (tone, security, default reasoning/model policy pointers).
+- Audit for **duplicate** lines across org, project, Captain, and repo `AGENTS.md` files; keep one canonical copy.
 
 ## Rule 4: Crew threads and subagents start cheap
 
@@ -50,12 +61,15 @@ From [Split work across agents](https://docs.capy.ai/async-work#splitting-work-s
 - Use **side chats** and **`/fork`** sparingly; they duplicate context.
 - Prefer **`/fork-summary`** over `/fork` when you need a new thread but not the full transcript.
 
-## Rule 5: Set execution models explicitly
+## Rule 5: Set execution models and reasoning explicitly
 
 - **New Captain** crew threads use [that Captain's model unless you pick another](https://docs.capy.ai/captains#create-a-captain).
 - **Subagents** [inherit the parent thread's model by default](https://docs.capy.ai/subagents#models-per-subagent); ask for a cheaper model for mechanical work.
 - Write the default **execution model** in Captain Drive `CREW.md`, and repeat it when you open a crew thread ("run this on …").
 - **Fast mode** uses the provider's priority tier at [higher per-token rates](https://docs.capy.ai/models-and-pricing#fast-mode). Do not leave Fast on by default for crew execution.
+- Models support [reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort) from low through `max`. **Do not default crew or Captain work to max, xhigh, or ultra/high reasoning.** Reserve higher effort for explicit human requests.
+- **Only the human owner** should change a Captain's model or bump reasoning. Agents must not self-upgrade to a pricier model or effort mid-initiative.
+- A [model change takes effect when the agent reads the next message](https://docs.capy.ai/faq#when-does-a-model-change-take-effect). **Policy:** apply model or machine changes only when **starting the next job**, not mid-job; mid-job switches duplicate context and waste tokens (recommendation).
 
 ## Rule 6: Durable state lives in Captain Drive
 
@@ -71,6 +85,8 @@ Store plans and rules in the Captain Drive ([layout](https://docs.capy.ai/captai
 | `reports/`, `renders/`, `handoffs/` | Artifacts from crew threads |
 
 Tell the Captain to update these files when rules change instead of relying on old chat messages.
+
+**Notes / knowledge folders** (wiki trees, `references/`, large Drive folders): maintain an **index** file (README or `INDEX.md`). Agents **read the index first** and open **only** the files the task needs. Never bulk-read or paste the whole vault into context.
 
 ## Rule 7: Where the Captain runs
 
@@ -105,11 +121,15 @@ Run these steps when a human asks to reduce token burn:
 2. **Merge phase-Captains:** if multiple Captains share one initiative (plan vs build vs review), propose collapsing to **one Captain** and moving phases to crew threads. Archive or demote extras ([demote](https://docs.capy.ai/captains#demote-or-delete-a-captain)).
 3. **Convert area-Captains to crew threads:** if a "Captain per folder/service" only executes work, demote or re-home that work as crew threads under the project Captain.
 4. **Trim Drive files:** shorten `AGENTS.md` and `CREW.md`; move long playbooks into `skills/`. Confirm repo root `AGENTS.md` is lean ([lean root](https://docs.capy.ai/instructions#a-lean-root-agentsmd)).
-5. **Set execution model:** update `CREW.md` with the cheap execution model; verify the next opened crew threads use it. For subagents inside crew threads, state the cheap model in the brief.
-6. **Set Compact at:** with org admin access, open [Settings → Models](https://capy.ai/settings/models), set **Compact at** on the Captain's model (and other expensive defaults) so history compacts earlier.
-7. **Add anti-spam rules:** no automatic Captain-to-Captain messages; digest-only unless asked.
-8. **Machine check:** if the Captain is long-lived on cloud, recommend moving it to a paired device; confirm cloud crew machines are not held awake unnecessarily.
-9. **Report:** summarize changes, link [Usage](https://capy.ai/settings/org/usage), and suggest watching per-thread cost in the title bar for a week.
+5. **Trim org rules:** shorten organization Drive `AGENTS.md`; move templates and naming docs into skills; remove duplicates across org, project, Captain, and repo files.
+6. **Dedupe rules:** ensure each policy lives in exactly one always-on file; replace copies elsewhere with one-line pointers.
+7. **Set execution model:** update `CREW.md` with the cheap execution model and default (non-max) reasoning; verify the next opened crew threads use it. For subagents inside crew threads, state the cheap model in the brief.
+8. **Model policy:** confirm only the owner changes Captain model; add "no self-upgrade" and "changes only on next job" to Captain `AGENTS.md` if missing.
+9. **Set Compact at:** with org admin access, open [Settings → Models](https://capy.ai/settings/models), set **Compact at** on the Captain's model (and other expensive defaults) so history compacts earlier.
+10. **Add anti-spam rules:** no automatic Captain-to-Captain messages; digest-only unless asked.
+11. **Knowledge folders:** add or fix an index; remove habits that load entire folders.
+12. **Machine check:** if the Captain is long-lived on cloud, recommend moving it to a paired device; confirm cloud crew machines are not held awake unnecessarily.
+13. **Report:** summarize changes, link [Usage](https://capy.ai/settings/org/usage), and suggest watching per-thread cost in the title bar for a week.
 
 ## Sources
 
@@ -121,3 +141,4 @@ All product behavior above is documented at [docs.capy.ai](https://docs.capy.ai/
 - [Splitting work (crew, subagents, fork, side chat)](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains)
 - [Models, Compact at, Fast mode, subagent models](https://docs.capy.ai/models-and-pricing)
 - [Subagents](https://docs.capy.ai/subagents)
+- [FAQ: when model change takes effect](https://docs.capy.ai/faq#when-does-a-model-change-take-effect)

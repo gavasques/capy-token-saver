@@ -42,6 +42,11 @@ Padrões da org podem ficar no Drive em escopo **Organization**; convenções de
 7. **Sem mensagens automáticas entre Captains**; leia digests ([Captains](https://docs.capy.ai/captains)).
 8. **Ajuste Compact at** por modelo em [Settings → Models](https://capy.ai/settings/models). Mirar em ~200K tokens de histórico é recomendação prática, não um teto fixo do produto ([organization settings](https://docs.capy.ai/models-and-pricing#organization-settings)).
 9. **Monitore** [Settings → Org → Usage](https://capy.ai/settings/org/usage) e o custo na barra do título de cada thread ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
+10. **Reasoning padrão baixo** ([reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort)); só o dono humano muda o modelo do Captain. Agentes não fazem self-upgrade de modelo ou reasoning.
+11. **Troca de modelo ou máquina só no próximo job**, não no meio do job (recomendação; mudança de modelo vale na [próxima mensagem](https://docs.capy.ai/faq#when-does-a-model-change-take-effect)).
+12. **Cada regra em um só lugar** entre org, projeto, Captain, repo e skills; enxugue o `AGENTS.md` da org para skills ([global instructions](https://docs.capy.ai/instructions#global-instructions)).
+13. **Pastas de conhecimento:** leia o índice primeiro; abra só o que a tarefa precisa.
+14. **Crew na nuvem só executa**; o Captain orquestra.
 
 Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md`.
 
@@ -55,6 +60,10 @@ Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md
 - [ ] Regra: sem ping entre Captains sem pedido
 - [ ] Captain longo no desktop/Dock quando possível
 - [ ] Usage revisada depois de uma semana
+- [ ] `AGENTS.md` da org enxuto; templates em skills
+- [ ] Sem regras duplicadas entre org / Captain / CREW
+- [ ] Reasoning padrão sem max/high; modelo só com o dono
+- [ ] Wiki/conhecimento com índice, sem carga em massa
 
 ## Fontes
 

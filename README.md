@@ -42,6 +42,11 @@ Org-wide defaults can also live in Drive **Organization** scope; project repos s
 7. **No auto messages between Captains**; read digests ([Captains](https://docs.capy.ai/captains)).
 8. **Tune Compact at** per model in [Settings → Models](https://capy.ai/settings/models). Staying near ~200K tokens of history is a practical recommendation, not a built-in cap ([organization settings](https://docs.capy.ai/models-and-pricing#organization-settings)).
 9. **Watch** [Settings → Org → Usage](https://capy.ai/settings/org/usage) and per-thread cost in the title bar ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
+10. **Default reasoning stays low** ([reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort)); only the human owner changes a Captain's model. Agents do not self-upgrade models or reasoning.
+11. **Model or machine changes on the next job only**, not mid-job (recommendation; model changes apply on the [next message](https://docs.capy.ai/faq#when-does-a-model-change-take-effect)).
+12. **One home per rule** across org, project, Captain, repo, and skills; trim org `AGENTS.md` into skills ([global instructions](https://docs.capy.ai/instructions#global-instructions)).
+13. **Knowledge folders:** index first, open only what the task needs.
+14. **Cloud crew executes only**; Captain orchestrates.
 
 Full steps, audit checklist, and sources are in `skills/capy-token-saver/SKILL.md`.
 
@@ -55,6 +60,10 @@ Full steps, audit checklist, and sources are in `skills/capy-token-saver/SKILL.m
 - [ ] Rule: no Captain-to-Captain pings unless asked
 - [ ] Long-lived Captain on desktop/Dock when possible
 - [ ] Usage page reviewed after a week
+- [ ] Org `AGENTS.md` trimmed; templates moved to skills
+- [ ] No duplicate rules across org / Captain / CREW
+- [ ] Default reasoning not max/high; owner-only model changes
+- [ ] Knowledge/wiki uses an index, not bulk load
 
 ## Sources
 
