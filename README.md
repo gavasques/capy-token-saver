@@ -73,4 +73,4 @@ Recommendations (not hard product limits): ~200K Captain context target, one Cap
 
 ## License
 
-See `LICENSE` in this repo when present.
+MIT. See [LICENSE](LICENSE).

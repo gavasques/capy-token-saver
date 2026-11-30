@@ -73,4 +73,4 @@ Recomendações (não limites do produto): ~200K de contexto no Captain, um Capt
 
 ## Licença
 
-Veja `LICENSE` neste repositório, quando existir.
+MIT. Veja [LICENSE](LICENSE).
