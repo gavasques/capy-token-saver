@@ -36,12 +36,33 @@ Padrões da org podem ficar no Drive em escopo **Organization**; convenções de
 1. **Captain = orquestrador.** Abre [crew threads](https://docs.capy.ai/captains) com um brief; o trabalho roda nas threads e em [subagentes](https://docs.capy.ai/subagents). Side chat e `/fork` copiam a conversa inteira; crew thread começa só com o brief ([split work](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains)).
 2. **Um Captain por projeto ou tarefa macro**, não um por fase. Captains extras repetem contexto e estouram limite de assinatura.
 3. **`AGENTS.md` e `CREW.md` curtos; procedimentos em skills.** Skills carregam só nome e descrição até o uso ([skills](https://docs.capy.ai/skills)).
-4. **Modelo barato na execução.** Crew herda o modelo do Captain; subagente herda o da thread se você não disser o contrário ([Captains](https://docs.capy.ai/captains#create-a-captain), [subagent models](https://docs.capy.ai/subagents#models-per-subagent)). Evite **Fast mode** como padrão ([pricing](https://docs.capy.ai/models-and-pricing#fast-mode)).
+4. **Modelo mais barato na execução.** Crew e subagentes rodam no modelo mais barato que der conta do trabalho; modelo forte só para planejar e revisar ([Captains](https://docs.capy.ai/captains#create-a-captain), [subagent models](https://docs.capy.ai/subagents#models-per-subagent)). Defina no `CREW.md` ou ao abrir a thread. Evite **Fast mode** como padrão ([pricing](https://docs.capy.ai/models-and-pricing#fast-mode)).
 5. **Estado no Drive do Captain:** `AGENTS.md`, `CREW.md`, `NOTES.md`, `DIGEST.md`, `skills/` ([Captain Drive](https://docs.capy.ai/captains#captain-drive)).
 6. **Captain de longa duração na sua máquina** quando der ([desktop](https://docs.capy.ai/desktop)); Captain na nuvem cobra [machine time](https://docs.capy.ai/models-and-pricing#machine-pricing) enquanto acordado.
 7. **Sem mensagens automáticas entre Captains**; leia digests ([Captains](https://docs.capy.ai/captains)).
 8. **Ajuste Compact at** por modelo em [Settings → Models](https://capy.ai/settings/models). Mirar em ~200K tokens de histórico é recomendação prática, não um teto fixo do produto ([organization settings](https://docs.capy.ai/models-and-pricing#organization-settings)).
 9. **Monitore** [Settings → Org → Usage](https://capy.ai/settings/org/usage) e o custo na barra do título de cada thread ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
+10. **Reasoning na execução:** esforço padrão; não use max, xhigh ou ultra como padrão ([reasoning effort](https://docs.capy.ai/models-and-pricing#reasoning-effort)). High vale para planejar e revisar. Só o dono humano muda o modelo do Captain; agentes não fazem self-upgrade.
+11. **Troca de modelo ou máquina só no próximo job**, não no meio do job (recomendação; mudança de modelo vale na [próxima mensagem](https://docs.capy.ai/faq#when-does-a-model-change-take-effect)).
+12. **Cada regra em um só lugar** entre org, projeto, Captain, repo e skills; enxugue o `AGENTS.md` da org para skills ([global instructions](https://docs.capy.ai/instructions#global-instructions)).
+13. **Pastas de conhecimento:** leia o índice primeiro; abra só o que a tarefa precisa.
+14. **Crew na nuvem só executa**; o Captain orquestra.
+
+## Memória do Captain
+
+O Captain [reler o Drive ao acordar](https://docs.capy.ai/faq#does-a-captain-forget-things-in-a-long-conversation), não o chat antigo. Uma **crew thread por tarefa paralela**; não empilhe jobs no composer do Captain. Índice no topo do **NOTES.md** (Open / Waiting on human / In progress + link da thread ou Issue). Atualize o **DIGEST.md** quando o estado mudar ([digest](https://docs.capy.ai/captains#read-the-digest)). Trabalho durável em **Issues**; [automação agendada](https://docs.capy.ai/automations) para varrer itens parados e refresh no digest (cadência sua; docs não fixam intervalo).
+
+## Captains + threads
+
+[Comece com thread](https://docs.capy.ai/faq#when-should-i-use-a-captain-instead-of-a-thread). **Promova a Captain** só quando já houver fila para orquestrar. Foco único fica na thread.
+
+## Agents lentos
+
+Confira **Settings → Capy**: **Concurrent subagents** e **Nested subagent depth**. Use [parallel vs stacked](https://docs.capy.ai/subagents) em arquivos disjuntos. [Snapshots](https://docs.capy.ai/environment#snapshots) no projeto evitam repetir `initialize` em máquinas novas. **Fast mode** é prioridade de cobrança, não setup mais rápido ([Fast mode](https://docs.capy.ai/models-and-pricing#fast-mode)). Trabalho serial no chat do Captain atrasa tudo.
+
+## Anti-patterns
+
+Captains se pingando ou um Captain criando outros Captains multiplica contexto. Um Captain por macro tarefa, crew para execução, digest em vez de mensagens entre Captains.
 
 Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md`.
 
@@ -55,6 +76,15 @@ Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md
 - [ ] Regra: sem ping entre Captains sem pedido
 - [ ] Captain longo no desktop/Dock quando possível
 - [ ] Usage revisada depois de uma semana
+- [ ] `AGENTS.md` da org enxuto; templates em skills
+- [ ] Sem regras duplicadas entre org / Captain / CREW
+- [ ] Execução no modelo mais barato; forte só em plan/review
+- [ ] Reasoning de execução sem max/xhigh/ultra; modelo só com o dono
+- [ ] Wiki/conhecimento com índice, sem carga em massa
+- [ ] (Repo grande) OpenWiki em `openwiki/` com regra de buscar na wiki antes de grep
+- [ ] Índice no NOTES + DIGEST atualizado; sem fila de tarefas no chat do Captain
+- [ ] Threads para one-offs; Captain só com fila real
+- [ ] Snapshots no projeto; limites de subagent em Settings → Capy
 
 ## Fontes
 
@@ -70,6 +100,23 @@ Conferido em [docs.capy.ai](https://docs.capy.ai/) ([llms-full.txt](https://docs
 - [Desktop](https://docs.capy.ai/desktop)
 
 Recomendações (não limites do produto): ~200K de contexto no Captain, um Captain por macro tarefa, Captain local para trabalho contínuo.
+
+## Projetos grandes: OpenWiki (opcional)
+
+Em repositórios grandes, o [OpenWiki](https://github.com/langchain-ai/openwiki) gera uma **wiki em Markdown linkada em `openwiki/`** a partir do código (e pode agrupar vários repos com `openwiki link`). As ferramentas `openwiki_search` e `openwiki_read` devolvem **trechos ranqueados e seções escolhidas**; são **locais, só leitura e sem chamada de modelo** ([Search your wiki](https://github.com/langchain-ai/openwiki#search-your-wiki)). O próprio OpenWiki diz para usar isso em perguntas concretas, não em todo job.
+
+O Capy **não** aparece na [tabela de integrações](https://github.com/langchain-ai/openwiki#coding-agent-integrations); use como infra no repo + regra de crew para preferir a wiki a varreduras amplas.
+
+**Instalar e gerar (quick start do README do OpenWiki):**
+
+1. Node.js **22.22.0+**, depois `npm install -g openwiki`
+2. Criar a wiki no repo (um caminho):
+   - **CLI:** no repo, `openwiki --init` (primeira execução pede provedor de modelo; grava em `openwiki/`)
+   - **Agente com integração OpenWiki** (Cursor, Claude Code, Codex, etc. naquela máquina): reinicie o agente e peça: `Initialize this repository's OpenWiki from the current source and tests.`
+3. Faça commit de `openwiki/` (atualize com `openwiki --update` ou o prompt de update do README quando o código mudar)
+4. No **CREW.md** ou no brief: buscar/ler a wiki antes de `grep` ou leitura em massa da árvore
+
+Vários repos: [Create wiki workspaces](https://github.com/langchain-ai/openwiki#create-wiki-workspaces).
 
 ## Licença
 
