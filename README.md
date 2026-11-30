@@ -48,6 +48,22 @@ Org-wide defaults can also live in Drive **Organization** scope; project repos s
 13. **Knowledge folders:** index first, open only what the task needs.
 14. **Cloud crew executes only**; Captain orchestrates.
 
+## Captain memory
+
+The Captain [rereads Drive on wake](https://docs.capy.ai/faq#does-a-captain-forget-things-in-a-long-conversation), not old chat. One **crew thread per parallel task**; do not stack jobs in the Captain composer. Keep a **NOTES.md** index (Open / Waiting on human / In progress + thread or Issue link). Refresh **DIGEST.md** when state changes ([digest](https://docs.capy.ai/captains#read-the-digest)). Track long-lived work on **Issues**; use a [scheduled automation](https://docs.capy.ai/automations) to sweep stale threads and update the digest (your cadence, not fixed in docs).
+
+## Captains + threads
+
+[Start with a thread](https://docs.capy.ai/faq#when-should-i-use-a-captain-instead-of-a-thread). **Promote to Captain** only when you already have a queue of work to orchestrate. Single-focus tasks stay on threads.
+
+## Slow agents
+
+Check **Settings → Capy** for **Concurrent subagents** and **Nested subagent depth**. Prefer [parallel vs stacked](https://docs.capy.ai/subagents) subagents with disjoint files. Enable project [snapshots](https://docs.capy.ai/environment#snapshots) so fresh crew or subagent machines skip repeat `initialize` boots. **Fast mode** is priority pricing, not faster setup ([Fast mode](https://docs.capy.ai/models-and-pricing#fast-mode)). Serial work in the Captain chat slows everything.
+
+## Anti-patterns
+
+Captains pinging each other, or a meta-Captain spawning more Captains, multiplies context. Use one Captain per macro task, crew threads for workers, and digest reads instead of Captain-to-Captain mail.
+
 Full steps, audit checklist, and sources are in `skills/capy-token-saver/SKILL.md`.
 
 ## Quick checklist
@@ -66,6 +82,9 @@ Full steps, audit checklist, and sources are in `skills/capy-token-saver/SKILL.m
 - [ ] Default reasoning not max/xhigh/ultra on execution; owner-only model changes
 - [ ] Knowledge/wiki uses an index, not bulk load
 - [ ] (Large repo) OpenWiki in `openwiki/` with crew search-before-grep rule
+- [ ] NOTES index + DIGEST updated; no multi-task Captain chat
+- [ ] Threads for one-offs; Captain only with a real queue
+- [ ] Project snapshots on; subagent limits reviewed in Settings → Capy
 
 ## Sources
 

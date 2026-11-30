@@ -48,6 +48,22 @@ Padrões da org podem ficar no Drive em escopo **Organization**; convenções de
 13. **Pastas de conhecimento:** leia o índice primeiro; abra só o que a tarefa precisa.
 14. **Crew na nuvem só executa**; o Captain orquestra.
 
+## Memória do Captain
+
+O Captain [reler o Drive ao acordar](https://docs.capy.ai/faq#does-a-captain-forget-things-in-a-long-conversation), não o chat antigo. Uma **crew thread por tarefa paralela**; não empilhe jobs no composer do Captain. Índice no topo do **NOTES.md** (Open / Waiting on human / In progress + link da thread ou Issue). Atualize o **DIGEST.md** quando o estado mudar ([digest](https://docs.capy.ai/captains#read-the-digest)). Trabalho durável em **Issues**; [automação agendada](https://docs.capy.ai/automations) para varrer itens parados e refresh no digest (cadência sua; docs não fixam intervalo).
+
+## Captains + threads
+
+[Comece com thread](https://docs.capy.ai/faq#when-should-i-use-a-captain-instead-of-a-thread). **Promova a Captain** só quando já houver fila para orquestrar. Foco único fica na thread.
+
+## Agents lentos
+
+Confira **Settings → Capy**: **Concurrent subagents** e **Nested subagent depth**. Use [parallel vs stacked](https://docs.capy.ai/subagents) em arquivos disjuntos. [Snapshots](https://docs.capy.ai/environment#snapshots) no projeto evitam repetir `initialize` em máquinas novas. **Fast mode** é prioridade de cobrança, não setup mais rápido ([Fast mode](https://docs.capy.ai/models-and-pricing#fast-mode)). Trabalho serial no chat do Captain atrasa tudo.
+
+## Anti-patterns
+
+Captains se pingando ou um Captain criando outros Captains multiplica contexto. Um Captain por macro tarefa, crew para execução, digest em vez de mensagens entre Captains.
+
 Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md`.
 
 ## Checklist rápido
@@ -66,6 +82,9 @@ Passos completos, auditoria e fontes estão em `skills/capy-token-saver/SKILL.md
 - [ ] Reasoning de execução sem max/xhigh/ultra; modelo só com o dono
 - [ ] Wiki/conhecimento com índice, sem carga em massa
 - [ ] (Repo grande) OpenWiki em `openwiki/` com regra de buscar na wiki antes de grep
+- [ ] Índice no NOTES + DIGEST atualizado; sem fila de tarefas no chat do Captain
+- [ ] Threads para one-offs; Captain só com fila real
+- [ ] Snapshots no projeto; limites de subagent em Settings → Capy
 
 ## Fontes
 

@@ -94,13 +94,44 @@ Tell the Captain to update these files when rules change instead of relying on o
 - A [cloud Captain's machine sleeps between turns](https://docs.capy.ai/captains#create-a-captain) but still uses [machine time](https://docs.capy.ai/models-and-pricing#machine-pricing) while awake.
 - **Recommendation:** run **long-lived Captains** on a paired desktop machine or [Dock](https://docs.capy.ai/desktop); use **cloud** Captains for short delegated bursts and let cloud machines sleep.
 
-## Rule 8: Captain-to-Captain traffic
+## Rule 8: Captain memory (not chat)
 
-[Captains can read and message each other](https://docs.capy.ai/captains). Status pings multiply tokens.
+The Captain [rereads its plan, rules, and crew state each time it wakes](https://docs.capy.ai/faq#does-a-captain-forget-things-in-a-long-conversation). Durable memory lives in [Captain Drive](https://docs.capy.ai/captains#captain-drive), not in the chat transcript.
 
-- Default rule: **"Don't message other Captains unless I ask. Read their digest instead."** (same pattern as the [Janitor / triage examples](https://docs.capy.ai/captains#triage-captain)).
+- **Do not** treat the Captain thread as a task backlog. A new message in the Captain chat grows billed context and can push earlier work aside.
+- **One crew thread per parallel task** (or one tracked Issue). The Captain briefs, tracks, and digests; workers run in crew threads with [only the brief](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains).
+- **`NOTES.md`:** keep a short index at the top, for example **Open**, **Waiting on human**, **In progress**, each line pointing at the crew thread code or Issue. Details stay in `reports/` or the thread, not in a giant NOTES dump.
+- **`DIGEST.md`:** the Captain [rewrites the digest when the crew's state changes](https://docs.capy.ai/captains#read-the-digest). Update it when status moves; the **Digest** tab mirrors this file.
+- **Durable work that must survive a detour:** file it on the **Issues** page in the app ([sidebar](https://docs.capy.ai/threads#organize-the-sidebar)) and assign the Captain when you want it in their queue. Chat alone does not replace an Issue record.
+- **Stuck sweep (recommendation):** a [scheduled automation](https://docs.capy.ai/automations) on the project can scan idle crew threads or open Issues, refresh `DIGEST.md`, and post a steer to the Captain. Pick the schedule cadence in the automation trigger; docs do not prescribe one interval.
 
-## Rule 9: Watch usage
+## Rule 9: Captains + threads
+
+[FAQ: When should I use a Captain instead of a thread?](https://docs.capy.ai/faq#when-should-i-use-a-captain-instead-of-a-thread)
+
+- **Default:** a normal **thread** for focused, single-stream work (one PR, one bug, one spike).
+- **Promote to Captain** when you keep asking it to **start other threads** or you want **one place** to see work across them.
+- **Not everything is a Captain.** Over-Captaining multiplies Drive files, digest traffic, and orchestration overhead.
+- Crew threads remain the execution surface; the Captain is the coordinator.
+
+## Rule 10: Slow agents (parallelism and boot time)
+
+Slowness is often **too many fresh machines**, **deep subagent trees**, or **serial work in the Captain chat**, not the model label alone.
+
+- **Settings → Capy** (Org tab): review **Concurrent subagents** and **Nested subagent depth** for your workspace. Capy documents subagents [up to three levels deep](https://docs.capy.ai/subagents); parallel vs stacked split is in [Parallel vs stacked](https://docs.capy.ai/subagents#parallel-vs-stacked).
+- **Parallel subagents** only when they touch **disjoint** parts of the codebase; otherwise **stack** (docs: when in doubt, stack).
+- **Fresh subagent machines** pay full project setup (`initialize`) unless the project restores a [snapshot](https://docs.capy.ai/environment#snapshots) (roughly 1 to 2 seconds vs full clone plus `initialize`). Turn on snapshots in the project **Dev environment** when crews spawn many fresh writers.
+- **`initialize`** runs on fresh clones and snapshot builds ([environment](https://docs.capy.ai/environment#initialize)); bake heavy installs there, not on every steer.
+- **Fast mode** is the provider **priority tier** at [higher per-token rates](https://docs.capy.ai/models-and-pricing#fast-mode). It does not skip machine setup or dependency install.
+- **Captain doing implementation in its own chat** serializes everything and inflates Captain context. Delegate to crew threads or subagents.
+
+## Rule 11: Anti-patterns
+
+- **Captains messaging each other** for status ([Captains can read and message each other](https://docs.capy.ai/captains)): default **digest-only** unless the human asks.
+- **"Chief of staff" Captain** that freely **creates or commands other Captains**: each Captain carries its own context, crew, and Drive. One orchestrator per macro task; spawn **crew threads**, not more Captains.
+- **Phase Captains** (plan vs build vs review) on the same initiative: merge into one Captain plus crew threads (see Rule 2).
+
+## Rule 12: Watch usage
 
 - Org: [Settings → Org → Usage](https://capy.ai/settings/org/usage) shows spend by member, model, and thread ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
 - Each thread shows cost in the **title bar** ([usage monitoring](https://docs.capy.ai/admin/billing#usage-monitoring)).
@@ -144,7 +175,10 @@ Run these steps when a human asks to reduce token burn:
 11. **Knowledge folders:** add or fix an index; remove habits that load entire folders.
 12. **Machine check:** if the Captain is long-lived on cloud, recommend moving it to a paired device; confirm cloud crew machines are not held awake unnecessarily.
 13. **Big repo (optional):** if crews still scan huge trees, consider [OpenWiki](https://github.com/langchain-ai/openwiki): init wiki, commit `openwiki/`, add crew rule to search/read wiki pages first.
-14. **Report:** summarize changes, link [Usage](https://capy.ai/settings/org/usage), and suggest watching per-thread cost in the title bar for a week.
+14. **Captain memory:** add NOTES index + DIGEST discipline; stop using Captain chat as a multi-task queue.
+15. **Threads vs Captain:** demote extra Captains that only run one-off threads; keep single-focus work on threads.
+16. **Slow agents:** confirm project snapshots; review **Concurrent subagents** / **Nested subagent depth** under Settings → Capy; reduce parallel fresh machines.
+17. **Report:** summarize changes, link [Usage](https://capy.ai/settings/org/usage), and suggest watching per-thread cost in the title bar for a week.
 
 ## Sources
 
@@ -156,4 +190,7 @@ All product behavior above is documented at [docs.capy.ai](https://docs.capy.ai/
 - [Splitting work (crew, subagents, fork, side chat)](https://docs.capy.ai/async-work#splitting-work-side-chats-forks-subagents-and-captains)
 - [Models, Compact at, Fast mode, subagent models](https://docs.capy.ai/models-and-pricing)
 - [Subagents](https://docs.capy.ai/subagents)
+- [FAQ: Captain memory, thread vs Captain](https://docs.capy.ai/faq#captains)
 - [FAQ: when model change takes effect](https://docs.capy.ai/faq#when-does-a-model-change-take-effect)
+- [Environment: initialize and snapshots](https://docs.capy.ai/environment)
+- [Automations](https://docs.capy.ai/automations)
